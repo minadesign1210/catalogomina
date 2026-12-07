@@ -1,0 +1,11 @@
+.git
+*.xlsx
+*.pdf
+*.py
+*.ps1
+*.bat
+__pycache__
+editor.html
+plantillas_catalogo.html
+styles_navidad.css
+desktop.ini

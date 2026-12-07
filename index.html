@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#D03C3C" />
+  <title>Mina Design · Catálogo Navideño</title>
+  <link rel="stylesheet" href="./styles_navidad.css?v=39" />
+  <link rel="stylesheet" href="./web_catalogo.css?v=39" />
+</head>
+<body>
+
+  <!-- Menú superior fijo con navegación por categorías -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" id="btn-mobile-menu" class="mobile-menu-btn" aria-label="Abrir menú" aria-expanded="false">
+        <span class="hamburger-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Menú</span>
+      </button>
+
+      <a href="#portada" class="brand-pill" title="Ir al inicio">
+        <span class="brand-dot">🎄</span>
+        <div>
+          <div class="brand-name">Mina Design</div>
+          <div class="brand-sub">Catálogo Navideño</div>
+        </div>
+      </a>
+
+      <nav id="nav-pills" class="nav-pills" aria-label="Categorías del catálogo"></nav>
+
+      <button type="button" id="btn-open-cart" class="cart-trigger">
+        <span>Ver carrito</span>
+        <span id="header-cart-count" class="cart-count">0</span>
+        <span id="header-cart-subtotal">$0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hojas del catálogo estilo PDF -->
+  <main id="catalog-pages"></main>
+
+  <!-- Barra flotante inferior con subtotal en tiempo real -->
+  <div id="floating-cart-bar" class="floating-cart-bar hidden">
+    <div class="floating-sub">
+      <small id="floating-count">0 productos</small>
+      <strong id="floating-subtotal">Subtotal: $0</strong>
+    </div>
+    <div class="floating-actions">
+      <button type="button" id="btn-float-open" class="btn-ver-cot">Ver pedido</button>
+      <button type="button" id="btn-float-whatsapp" class="btn-wa-mini">
+        <span>WhatsApp</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Menú lateral móvil (lado izquierdo, mitad de pantalla) -->
+  <div id="mobile-menu-backdrop" class="mobile-menu-backdrop"></div>
+  <aside id="mobile-menu-drawer" class="mobile-menu-drawer" aria-label="Menú de categorías">
+    <div class="mobile-menu-head">
+      <div>
+        <div class="brand-name" style="font-size:15px;">Mina Design</div>
+        <div class="brand-sub" style="font-size:11px;">Catálogo Navideño</div>
+      </div>
+      <button type="button" id="btn-close-mobile-menu" class="mobile-menu-close" aria-label="Cerrar menú">×</button>
+    </div>
+    <nav id="mobile-nav-list" class="mobile-nav-list"></nav>
+  </aside>
+
+  <!-- Fondo oscuro y panel lateral (Drawer) de Cotización -->
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+  <aside id="cart-drawer" class="cart-drawer" aria-label="Tu cotización navideña">
+    <div class="drawer-header">
+      <h2>Tu Cotización</h2>
+      <button type="button" id="btn-close-cart" class="drawer-close" aria-label="Cerrar">×</button>
+    </div>
+
+    <div class="order-id-bar">
+      <span>Código de cotización:</span>
+      <strong id="drawer-order-id" class="order-id-badge">CMD-N026</strong>
+    </div>
+
+    <div class="drawer-scroll-area">
+      <div id="drawer-items" class="drawer-body"></div>
+
+      <div class="drawer-footer">
+        <input type="text" id="client-name" class="client-input client-input-sm" placeholder="Tu nombre (opcional)" />
+
+        <div class="totals-box">
+          <div class="total-row grand">
+            <span>Subtotal productos</span>
+            <span id="drawer-subtotal">$0</span>
+          </div>
+        </div>
+
+        <button type="button" id="btn-confirm-order" class="btn-confirm-order" disabled>
+          ✓ Confirmar pedido
+        </button>
+
+        <div id="confirm-options-panel" class="confirm-options-panel hidden">
+          <div class="confirm-opt-item">
+            <button type="button" id="btn-send-whatsapp" class="btn-whatsapp-send btn-sm" disabled>
+              Abrir chat de mina
+            </button>
+            <p class="confirm-opt-desc">Descarga tu PDF y abre el chat de Mina (<a href="https://wa.me/525649332433" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;font-weight:700;">56 4933 2433</a>) con tu código listo (toca <strong>+ → Documento</strong> para adjuntarlo).</p>
+          </div>
+
+          <div class="confirm-opt-item">
+            <button type="button" id="btn-share-pdf" class="btn-pdf-only btn-sm" disabled>
+              Compartir PDF con mensaje
+            </button>
+            <p class="confirm-opt-desc">Envía el PDF adjunto y el mensaje juntos si ya tienes guardado nuestro número.</p>
+          </div>
+
+          <div class="confirm-opt-item">
+            <button type="button" id="btn-pdf-only" class="btn-pdf-only btn-sm" disabled>
+              Solo descargar PDF
+            </button>
+            <p class="confirm-opt-desc">Guarda tu cotización en PDF en tu dispositivo para enviarla después.</p>
+          </div>
+
+          <button type="button" id="btn-back-to-cart" class="btn-back-cart">← Seguir editando carrito</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast de confirmación -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Lightbox para ampliar fotos -->
+  <div id="lightbox-modal" class="lightbox-modal" role="dialog" aria-modal="true">
+    <div class="lightbox-inner">
+      <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Cerrar">×</button>
+      <img id="lightbox-img" src="" alt="" />
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script src="./assets/vendor/jspdf.umd.min.js"></script>
+  <script src="./catalogo_data.js?v=39"></script>
+  <script src="./galeria_data.js?v=39"></script>
+  <script src="./foto_ajustes.js?v=39"></script>
+  <script src="./web_catalogo.js?v=39"></script>
+</body>
+</html>
