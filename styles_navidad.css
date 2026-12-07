@@ -1,0 +1,300 @@
+@import url('./assets/fonts/fonts.css');
+
+:root {
+  --rojo: #D03C3C;
+  --rojo-oscuro: #B52D2D;
+  --rojo-sombra: #8E2020;
+  --verde: #24734E;
+  --verde-oscuro: #1A563A;
+  --verde-pino: #5C8364;
+  --verde-claro: #EEF5EE;
+  --verde-menta: #DCEADC;
+  --crema: #FFFBF5;
+  --blanco: #FFFFFF;
+  --cafe: #492F24;
+  --cafe-suave: #7D5E50;
+  --dorado: #D9A441;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+html, body {
+  background: #E8E3DC;
+  font-family: 'Nunito Sans', sans-serif;
+  color: var(--cafe);
+}
+
+/* En pantalla mostramos las hojas centradas con sombra; al imprimir van exactas A4 */
+@media screen {
+  body {
+    padding: 24px 0 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+  .page {
+    box-shadow: 0 12px 36px rgba(45, 25, 20, 0.18);
+  }
+}
+
+.page {
+  width: 210mm;
+  height: 297mm;
+  position: relative;
+  overflow: hidden;
+  background: var(--crema);
+  page-break-after: always;
+  break-after: page;
+}
+
+.page:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+/* Tipografias del catalogo */
+.font-display { font-family: 'Fredoka', sans-serif; }
+.font-hand    { font-family: 'Shantell Sans', cursive; }
+.font-round   { font-family: 'Sniglet', cursive; }
+.font-script  { font-family: 'Great Vibes', cursive; }
+.font-body    { font-family: 'Nunito Sans', sans-serif; }
+
+/* Fondos base */
+.bg-rojo  { background-color: var(--rojo); }
+.bg-verde { background-color: var(--verde); }
+.bg-crema { background-color: var(--crema); }
+.bg-verde-claro { background-color: var(--verde-claro); }
+
+/* Fondo de rayas verticales pintadas a mano (SVG tileable sin costuras) */
+.bg-rayas-rojo-blanco {
+  background-color: var(--crema);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='240' viewBox='0 0 120 240'%3E%3Crect width='120' height='240' fill='%23FFFBF5'/%3E%3Cpath d='M10,0 C14,60 6,180 10,240 L28,240 C24,180 32,60 28,0 Z' fill='%23D03C3C'/%3E%3Cpath d='M50,0 C46,60 54,180 50,240 L68,240 C72,180 64,60 68,0 Z' fill='%23D03C3C'/%3E%3Cpath d='M90,0 C94,60 86,180 90,240 L108,240 C104,180 112,60 108,0 Z' fill='%23D03C3C'/%3E%3C/svg%3E");
+  background-size: 42mm 84mm;
+  background-repeat: repeat;
+}
+
+.bg-rayas-verde-blanco {
+  background-color: var(--crema);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='240' viewBox='0 0 120 240'%3E%3Crect width='120' height='240' fill='%23FFFBF5'/%3E%3Cpath d='M10,0 C14,60 6,180 10,240 L28,240 C24,180 32,60 28,0 Z' fill='%2324734E'/%3E%3Cpath d='M50,0 C46,60 54,180 50,240 L68,240 C72,180 64,60 68,0 Z' fill='%2324734E'/%3E%3Cpath d='M90,0 C94,60 86,180 90,240 L108,240 C104,180 112,60 108,0 Z' fill='%2324734E'/%3E%3C/svg%3E");
+  background-size: 42mm 84mm;
+  background-repeat: repeat;
+}
+
+.bg-rayas-suaves-verde {
+  background-color: var(--crema);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='240' viewBox='0 0 90 240'%3E%3Crect width='90' height='240' fill='%23FFFBF5'/%3E%3Cpath d='M8,0 C11,60 5,180 8,240 L22,240 C19,180 25,60 22,0 Z' fill='%23E7F0E7'/%3E%3Cpath d='M38,0 C35,60 41,180 38,240 L52,240 C55,180 49,60 52,0 Z' fill='%23E7F0E7'/%3E%3Cpath d='M68,0 C71,60 65,180 68,240 L82,240 C79,180 85,60 82,0 Z' fill='%23E7F0E7'/%3E%3C/svg%3E");
+  background-size: 36mm 96mm;
+  background-repeat: repeat;
+}
+
+.bg-rayas-suaves-rojo {
+  background-color: var(--crema);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='240' viewBox='0 0 90 240'%3E%3Crect width='90' height='240' fill='%23FFFBF5'/%3E%3Cpath d='M8,0 C11,60 5,180 8,240 L22,240 C19,180 25,60 22,0 Z' fill='%23FCEAEA'/%3E%3Cpath d='M38,0 C35,60 41,180 38,240 L52,240 C55,180 49,60 52,0 Z' fill='%23FCEAEA'/%3E%3Cpath d='M68,0 C71,60 65,180 68,240 L82,240 C79,180 85,60 82,0 Z' fill='%23FCEAEA'/%3E%3C/svg%3E");
+  background-size: 36mm 96mm;
+  background-repeat: repeat;
+}
+
+/* Cenefa inferior de rayitas verticales */
+.cenefa-rayitas {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 24mm;
+  border-top: 2mm solid var(--crema);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='100' viewBox='0 0 120 100'%3E%3Crect width='120' height='100' fill='%23FFFBF5'/%3E%3Cpath d='M6,0 L24,0 L26,100 L4,100 Z' fill='%23D03C3C'/%3E%3Cpath d='M46,0 L64,0 L62,100 L44,100 Z' fill='%2324734E'/%3E%3Cpath d='M86,0 L104,0 L106,100 L84,100 Z' fill='%23D03C3C'/%3E%3C/svg%3E");
+  background-size: 42mm 100%;
+  background-repeat: repeat-x;
+}
+
+.cenefa-rayitas-rojas {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 24mm;
+  border-top: 2mm solid var(--crema);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='100' viewBox='0 0 80 100'%3E%3Crect width='80' height='100' fill='%23EEF5EE'/%3E%3Cpath d='M8,0 L26,0 L28,100 L6,100 Z' fill='%23D03C3C'/%3E%3Cpath d='M48,0 L65,0 L63,100 L46,100 Z' fill='%23D03C3C'/%3E%3C/svg%3E");
+  background-size: 32mm 100%;
+  background-repeat: repeat-x;
+}
+
+/* Capa de estrellitas y puntitos de fondo */
+.deco-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.content-layer {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+}
+
+/* Tarjeta con borde de RAYITAS navideñas (estilo paginas 6 y 7) */
+.card-rayitas {
+  position: relative;
+  background: var(--crema);
+  border-radius: 5mm;
+  padding: 4.5mm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 12px rgba(45, 20, 15, 0.12);
+}
+
+.card-rayitas-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 3mm;
+  background: var(--blanco);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 4mm;
+}
+
+/* Borde de rayitas tipo baston / costura SVG sobre cualquier tarjeta */
+.border-rayitas-svg {
+  position: absolute;
+  inset: 2mm;
+  width: calc(100% - 4mm);
+  height: calc(100% - 4mm);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Caja placeholder para foto de producto */
+.foto-slot {
+  width: 100%;
+  height: 100%;
+  border-radius: 3mm;
+  border: 1.5px dashed rgba(36, 115, 78, 0.35);
+  background: linear-gradient(135deg, rgba(238, 245, 238, 0.55) 0%, rgba(255, 251, 245, 0.85) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 5mm;
+  gap: 2.5mm;
+}
+
+.foto-slot-transparent {
+  border: 1.5px dashed rgba(255, 251, 245, 0.55);
+  background: rgba(255, 251, 245, 0.14);
+  border-radius: 4mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4mm;
+  gap: 2mm;
+}
+
+.foto-slot-label {
+  font-family: 'Shantell Sans', cursive;
+  font-size: 9.5pt;
+  color: var(--verde);
+  opacity: 0.9;
+}
+
+.foto-slot-sub {
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 7.5pt;
+  color: var(--cafe-suave);
+  opacity: 0.85;
+}
+
+/* Pastilla de precio (estilo paginas 14-17) */
+.pill-precio {
+  display: inline-block;
+  padding: 2mm 6.5mm;
+  border-radius: 999px;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 13pt;
+  letter-spacing: 0.3px;
+}
+
+.pill-rojo {
+  background: var(--rojo);
+  color: var(--crema);
+}
+
+.pill-verde {
+  background: var(--verde);
+  color: var(--crema);
+}
+
+.pill-blanco {
+  background: var(--crema);
+  color: var(--rojo);
+}
+
+/* Circulos de colores disponibles */
+.swatches {
+  display: flex;
+  align-items: center;
+  gap: 2.5mm;
+}
+
+.swatch {
+  width: 5.5mm;
+  height: 5.5mm;
+  border-radius: 50%;
+  border: 1.4px solid rgba(73, 47, 36, 0.45);
+  display: inline-block;
+}
+
+.swatch-light-border {
+  border: 1.4px solid rgba(255, 251, 245, 0.8);
+}
+
+/* Etiqueta discreta de numero de plantilla en esquina (puedes quitarla en el catalogo final) */
+.template-tag {
+  position: absolute;
+  top: 4mm;
+  right: 5mm;
+  z-index: 20;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 1mm 3mm;
+  border-radius: 999px;
+  background: rgba(255, 251, 245, 0.88);
+  color: var(--cafe);
+  border: 1px solid rgba(73, 47, 36, 0.18);
+  text-transform: uppercase;
+}
+
+/* Nota pie de personalizacion */
+.nota-personalizable {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5mm;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 10pt;
+  font-weight: 600;
+}
