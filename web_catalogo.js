@@ -1,4 +1,4 @@
-(function () {
+﻿(function () {
   const cfg = window.CATALOGO_CONFIG;
   const galeriaItems = window.GALERIA_TRABAJOS || [];
   const kitsItems = window.KITS_CATALOGO || [];
@@ -406,10 +406,10 @@
   async function syncQuoteWithDashboard() {
     if (!DASHBOARD_API_BASE || !cart.length) return null;
     try {
-      const totals = computeCartTotals();
+      const totals = calcTotals();
       const payload = {
         cliente: "Cliente Catálogo Navidad",
-        envio: totals.shipping || 0,
+        envio: totals.envio || 0,
         notas: "Cotización generada desde Catálogo Navideño",
         productos: cart.map((item) => ({
           nombre: item.nombre || "Producto",
