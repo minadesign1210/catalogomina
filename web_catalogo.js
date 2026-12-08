@@ -266,7 +266,7 @@
     }
     if (clientPhone) {
       y += 5.5;
-      doc.text(`Teléfono / WhatsApp: ${clientPhone}`, 14, y);
+      doc.text(`WhatsApp: ${clientPhone}`, 14, y);
     }
     if (clientNotes) {
       y += 5.5;
