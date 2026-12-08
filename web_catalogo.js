@@ -259,9 +259,14 @@
     doc.setFont("helvetica", "bold");
     doc.setFontSize(9.5);
     doc.text(`Fecha: ${fecha}`, 14, y);
+    const clientPhone = (document.getElementById("client-phone")?.value || "").trim();
     if (clientName) {
       y += 5.5;
       doc.text(`Cliente: ${clientName}`, 14, y);
+    }
+    if (clientPhone) {
+      y += 5.5;
+      doc.text(`Teléfono / WhatsApp: ${clientPhone}`, 14, y);
     }
     if (clientNotes) {
       y += 5.5;
