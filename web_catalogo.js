@@ -11,45 +11,30 @@
   const DASHBOARD_API_BASE = (cfg && cfg.negocio && cfg.negocio.dashboardApiUrl) || "https://dashboardmina.up.railway.app";
 
   let cart = loadCart();
-  let orderId = loadOrCreateOrderId();
+  let orderId = "";
   const variantState = {}; // { [prodId]: { optionId } }
 
-  const MIN_ORDER_SEQ = 26;
-
-  function formatOrderId(seqNum) {
-    return `CMD-N${String(seqNum).padStart(3, "0")}`;
-  }
-
-  function loadOrCreateOrderId() {
+  async function fetchNextOrderIdFromDashboard() {
+    if (!DASHBOARD_API_BASE) return;
     try {
-      let seq = parseInt(localStorage.getItem(ORDER_SEQ_KEY) || String(MIN_ORDER_SEQ), 10);
-      if (isNaN(seq) || seq < MIN_ORDER_SEQ) seq = MIN_ORDER_SEQ;
-      let id = localStorage.getItem(ORDER_ID_KEY);
-      const currentNum = id && id.startsWith("CMD-N") ? parseInt(id.slice(5), 10) : 0;
-      if (!id || !id.startsWith("CMD-N") || isNaN(currentNum) || currentNum < MIN_ORDER_SEQ) {
-        id = formatOrderId(seq);
-        localStorage.setItem(ORDER_SEQ_KEY, String(seq));
-        localStorage.setItem(ORDER_ID_KEY, id);
+      const res = await fetch(`${DASHBOARD_API_BASE.replace(/\/$/, "")}/api/pedidos/siguiente-cotizacion`);
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && data.siguienteFolio) {
+        orderId = data.siguienteFolio;
+        refreshDrawerAndBar();
       }
-      return id;
-    } catch {
-      return "CMD-N026";
+    } catch (err) {
+      console.warn("No se pudo obtener el siguiente folio del Dashboard:", err);
     }
   }
 
   function regenerateOrderId() {
-    try {
-      let seq = parseInt(localStorage.getItem(ORDER_SEQ_KEY) || String(MIN_ORDER_SEQ), 10);
-      if (isNaN(seq) || seq < MIN_ORDER_SEQ) seq = MIN_ORDER_SEQ;
-      seq += 1;
-      orderId = formatOrderId(seq);
-      localStorage.setItem(ORDER_SEQ_KEY, String(seq));
-      localStorage.setItem(ORDER_ID_KEY, orderId);
-    } catch {
-      orderId = "CMD-N027";
-    }
-    refreshDrawerAndBar();
+    fetchNextOrderIdFromDashboard();
   }
+
+  // Consultar consecutivo real al abrir el catálogo
+  setTimeout(fetchNextOrderIdFromDashboard, 100);
 
   function loadCart() {
     try {
@@ -403,12 +388,13 @@
     setTimeout(() => URL.revokeObjectURL(url), 60000);
   }
 
-  async function syncQuoteWithDashboard() {
+  async function syncQuoteWithDashboard(clienteNombre, clienteTelefono) {
     if (!DASHBOARD_API_BASE || !cart.length) return null;
     try {
       const totals = calcTotals();
       const payload = {
-        cliente: "Cliente Catálogo Navidad",
+        cliente: clienteNombre || "Cliente Catálogo Navidad",
+        telefono: clienteTelefono || "",
         envio: totals.envio || 0,
         notas: "Cotización generada desde Catálogo Navideño",
         productos: cart.map((item) => ({
@@ -420,7 +406,7 @@
         }))
       };
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 6000);
+      const timer = setTimeout(() => controller.abort(), 8000);
       const res = await fetch(`${DASHBOARD_API_BASE.replace(/\/$/, "")}/api/pedidos/cotizacion-catalogo`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -435,18 +421,47 @@
         return data.folio;
       }
     } catch (err) {
-      console.warn("No se pudo sincronizar con el Dashboard (usando folio local):", err);
+      console.warn("No se pudo sincronizar con el Dashboard:", err);
     }
     return null;
   }
 
   async function handlePdfAndWhatsapp(mode = "direct") {
     if (!cart.length) return;
-    await syncQuoteWithDashboard();
+
+    const nameInput = document.getElementById("client-name");
+    const phoneInput = document.getElementById("client-phone");
+    const clienteNombre = (nameInput?.value || "").trim();
+    const clienteTelefono = (phoneInput?.value || "").trim();
+
+    if (!clienteNombre) {
+      openDrawer();
+      showToast("Por favor ingresa tu nombre antes de enviar tu cotización");
+      nameInput?.focus();
+      return;
+    }
+    if (!clienteTelefono) {
+      openDrawer();
+      showToast("Por favor compártenos tu número de teléfono para contactarte");
+      phoneInput?.focus();
+      return;
+    }
+
+    // En computadora, abrir pestaña nueva ANTES del await para que el navegador no bloquee el popup
+    const willUseNativeShare = mode === "share" && typeof navigator !== "undefined" && Boolean(navigator.canShare);
+    let waTab = null;
+    if (mode !== "pdf" && !willUseNativeShare) {
+      waTab = window.open("about:blank", "_blank");
+    }
+
+    await syncQuoteWithDashboard(clienteNombre, clienteTelefono);
+    if (!orderId) orderId = "CMD-001";
+
     let pdfData;
     try {
       pdfData = buildQuotePDFBlob();
     } catch (err) {
+      if (waTab && !waTab.closed) waTab.close();
       showToast("Error generando el PDF");
       console.error(err);
       return;
@@ -485,14 +500,13 @@
     const phone = String(cfg.negocio.whatsappNumero || "525649332433").replace(/\D/g, "");
     const text = encodeURIComponent(msgText);
     const url = `https://wa.me/${phone}?text=${text}`;
-    showToast(`PDF ${orderId} descargado. Abriendo WhatsApp...`);
+    showToast(`PDF ${orderId} descargado. Abriendo WhatsApp en nueva pestaña...`);
     regenerateOrderId();
     refreshDrawerAndBar();
-    const opened = window.open(url, "_blank", "noopener");
-    if (!opened) {
-      setTimeout(() => {
-        window.location.href = url;
-      }, 1500);
+    if (waTab && !waTab.closed) {
+      waTab.location.href = url;
+    } else {
+      window.open(url, "_blank", "noopener");
     }
   }
 
@@ -1196,7 +1210,7 @@
     const t = calcTotals();
 
     const orderBadge = document.getElementById("drawer-order-id");
-    if (orderBadge) orderBadge.textContent = orderId;
+    if (orderBadge) orderBadge.textContent = orderId || "...";
 
     const countEl = document.getElementById("header-cart-count");
     const subEl = document.getElementById("header-cart-subtotal");
@@ -1208,7 +1222,7 @@
     const floatSub = document.getElementById("floating-subtotal");
     if (floatBar) {
       floatBar.classList.toggle("hidden", t.totalItems === 0);
-      if (floatCount) floatCount.textContent = `${t.totalItems} ${t.totalItems === 1 ? "producto" : "productos"} · ${orderId}`;
+      if (floatCount) floatCount.textContent = orderId ? `${t.totalItems} ${t.totalItems === 1 ? "producto" : "productos"} · ${orderId}` : `${t.totalItems} ${t.totalItems === 1 ? "producto" : "productos"}`;
       if (floatSub) floatSub.textContent = `Subtotal: ${money(t.subtotal)}`;
     }
 
